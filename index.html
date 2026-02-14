@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Malam Untuk Yunaa 🌙💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{
+  height:100%;
+  overflow:hidden;
+  touch-action:none;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(to top,#08131c,#102433,#1b3b52);
+  color:white;
+}
+
+.sky{position:fixed;width:100%;height:100%;z-index:-3;}
+
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:white;
+  border-radius:50%;
+  animation:blink ease-in-out infinite alternate;
+}
+@keyframes blink{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+.moon{
+  position:absolute;
+  top:70px;right:40px;
+  width:90px;height:90px;
+  background:#fdfcdc;
+  border-radius:50%;
+  box-shadow:0 0 40px #fff,0 0 80px rgba(255,255,255,0.4);
+  animation:moonGlow 4s ease-in-out infinite alternate;
+}
+@keyframes moonGlow{
+  from{box-shadow:0 0 30px #fff;}
+  to{box-shadow:0 0 60px #fff,0 0 100px rgba(255,255,255,0.4);}
+}
+
+.date{
+  position:absolute;
+  top:170px;
+  right:40px;
+  font-size:12px;
+  opacity:0.7;
+}
+
+.field{
+  position:absolute;
+  bottom:0;
+  width:100%;height:140px;
+  background:#031b12;
+  border-top-left-radius:100% 40px;
+  border-top-right-radius:100% 40px;
+  z-index:-1;
+}
+
+.nameSky{
+  position:absolute;
+  top:40%;
+  width:100%;
+  text-align:center;
+  font-family:'Pacifico',cursive;
+  font-size:28px;
+  opacity:0;
+  animation:fadeName 6s ease forwards;
+  animation-delay:3s;
+}
+@keyframes fadeName{to{opacity:0.35;}}
+
+.page{
+  position:absolute;
+  width:100%;height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  opacity:0;
+  transform:scale(0.96);
+  filter:blur(6px);
+  transition:all 0.8s ease;
+  pointer-events:none;
+}
+.page.active{
+  opacity:1;
+  transform:scale(1);
+  filter:blur(0);
+  pointer-events:auto;
+}
+
+h1{font-family:'Pacifico',cursive;font-size:22px;}
+p{margin-top:10px;font-size:14px;}
+
+button{
+  margin-top:20px;
+  padding:9px 20px;
+  border:none;border-radius:25px;
+  background:white;color:black;
+  font-weight:bold;
+  transition:0.3s;
+}
+button:active{transform:scale(0.95);}
+
+.loveRain{
+  position:fixed;
+  top:-20px;
+  pointer-events:none;
+  animation:loveFall linear forwards;
+  z-index:999;
+}
+@keyframes loveFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  10%{opacity:0.8;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+.love{
+  position:fixed;
+  font-size:22px;
+  animation:explode 2s ease-out forwards;
+}
+@keyframes explode{
+  0%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:translateY(-200px) scale(2);}
+}
+
+.crayonLove{
+  font-family:'Caveat',cursive;
+  font-size:80px;
+  color:#ff2e63;
+  letter-spacing:8px;
+  text-align:center;
+  opacity:0;
+  transform:scale(0.8);
+  text-shadow:
+    2px 2px 0 #ff4d6d,
+    4px 4px 0 #ff1744,
+    0 0 20px rgba(255,0,80,0.6);
+  animation:drawLove 2s ease forwards;
+}
+@keyframes drawLove{
+  0%{opacity:0;transform:scale(0.6) rotate(-5deg);}
+  50%{opacity:1;transform:scale(1.1) rotate(2deg);}
+  100%{opacity:1;transform:scale(1) rotate(0deg);}
+}
+
+.finalText{
+  margin-top:20px;
+  font-weight:300;
+  opacity:0;
+  animation:fadeText 2s ease forwards;
+  animation-delay:1.5s;
+}
+@keyframes fadeText{to{opacity:1;}}
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky"></div>
+<div class="moon"></div>
+<div class="date">14 Februari 💗</div>
+<div class="field"></div>
+<div class="nameSky">Yunaa 🤍</div>
+
+<!-- SLIDES -->
+<div class="page active" id="p1">
+<div>
+<h1>Hai sayang 🤍</h1>
+<button onclick="startMusic()">▶ Play Music 🌙</button>
+</div>
+</div>
+
+<div class="page" id="p2"><div><h1>Haiii Yunaa Sayaaaaang 🥰💗</h1><p>Selamat datang di website sederhana dari aku 🥳</p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p3"><div><h1>Selamat Hari Valentine 🥰💗🥳</h1><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p4"><div><h1>Meskipun kita berjauhan</h1><p>Rasa kasih sayang aku selalu dekat sama kamu 🥰💗</p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p5"><div><h1>Aku pengen suatu hari nanti</h1><p>Kita gak jauhan lagi, bisa ketemu dan ketawa bareng 🙃💗</p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p6"><div><h1>Aku bersyukur banget</h1><p>Bisa kenal kamu sedekat ini 😁💗</p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p7"><div><h1>Maaf yaaa 🥺</h1><p>Aku cuma bisa buat website sederhana kayak gini</p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p8"><div><h1>Aku buat ini penuh effort 💗</h1><p>Maaf juga gabisa ngasih coklat 🥺</p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p9"><div><h1>Aku sayaaaaang banget sama kamu 🥰💗</h1><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p10">
+<div>
+<h1>Aku Akan Menunggu Kamu 🌙💗</h1>
+<p>Mau Jadi Valentine Aku Selamanya?</p>
+<button onclick="finalEffect()">Iya 💗</button>
+
+<div id="finalMessage" style="display:none; margin-top:40px;">
+  <div class="crayonLove">LOVE</div>
+  <h2 class="finalText">I Love You Yuna Sayaaang 💗</h2>
+</div>
+</div>
+</div>
+
+<!-- ✅ AUDIO FIXED -->
+<audio id="bgm" src="sempurna.mp3" preload="auto" loop></audio>
+
+<script>
+
+let current=1;
+
+function startMusic(){
+
+  const music = document.getElementById("bgm");
+
+  music.volume = 0;
+  music.play();
+
+  let vol = 0;
+  const fade = setInterval(()=>{
+    if(vol < 0.4){
+      vol += 0.02;
+      music.volume = vol;
+    }else{
+      clearInterval(fade);
+    }
+  },200);
+
+  next();
+}
+
+function next(){
+  document.getElementById("p"+current).classList.remove("active");
+  current++;
+  if(current<=10){
+    document.getElementById("p"+current).classList.add("active");
+  }
+}
+
+const sky=document.getElementById("sky");
+for(let i=0;i<130;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  star.style.animationDuration=(2+Math.random()*3)+"s";
+  sky.appendChild(star);
+}
+
+setInterval(()=>{
+  let love=document.createElement("div");
+  love.className="loveRain";
+  love.innerHTML="💗";
+  love.style.left=Math.random()*100+"vw";
+  love.style.fontSize=(14+Math.random()*10)+"px";
+  love.style.animationDuration=(6+Math.random()*4)+"s";
+  document.body.appendChild(love);
+  setTimeout(()=>love.remove(),10000);
+},700);
+
+function finalEffect(){
+  for(let i=0;i<40;i++){
+    let love=document.createElement("div");
+    love.className="love";
+    love.innerHTML="💗";
+    love.style.left=Math.random()*100+"vw";
+    love.style.top=Math.random()*100+"vh";
+    document.body.appendChild(love);
+    setTimeout(()=>love.remove(),2000);
+  }
+  setTimeout(()=>{
+    document.getElementById("finalMessage").style.display="block";
+  },800);
+}
+</script>
+
+</body>
+</html>
